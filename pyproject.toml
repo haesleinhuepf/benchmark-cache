@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "benchmark-cache"
+version = "0.1.0"
+description = "A SQLite-backed benchmark runner with resumable execution"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Robert Haase" }
+]
+license = { text = "MIT" }
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent"
+]
+dependencies = [
+  "pandas>=2.0",
+  "tqdm>=4.66"
+]
+
+[project.urls]
+Homepage = "https://github.com/haesleinhuepf/benchmark-cache"
+Repository = "https://github.com/haesleinhuepf/benchmark-cache"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

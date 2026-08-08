@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.parquet
+.venv/
+Untitled*
+
+*egg-info*
+*ipynb_checkpoints*
