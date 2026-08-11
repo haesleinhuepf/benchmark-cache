@@ -2,16 +2,6 @@
 
 A pip-installable Python package that benchmarks function calls across parameter combinations and stores results in a local SQLite cache file.
 
-## Features
-
-- Resumable benchmark runs via a SQLite cache file.
-- Iterates over all combinations of parameter values.
-- Runs each combination for `n_iterations`.
-- Stores results immediately after each execution.
-- Shows execution progress with `tqdm`.
-- Optional parallel execution (`parallel=False` by default).
-- Skips already executed combinations + iteration indices on restart.
-
 ## Install (editable)
 
 ```bash
@@ -28,15 +18,14 @@ def add(a, b):
     return a + b
 
 bench = Benchmark("cache.db")
-summary = bench.run(
+bench.run(
     func=add,
     parameters={"a": [1, 2, 3], "b": [4, 5, 6]},
     n_iterations=10,
     parallel=False,
 )
 
-print(summary)
-
+# Process results using Pandas
 df = bench.dataframe()
 print(df.head())
 ```
